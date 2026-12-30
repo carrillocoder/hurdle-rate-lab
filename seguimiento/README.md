@@ -1,6 +1,6 @@
 # Seguimiento sin plata real
 
-Reglas congeladas el 2026-12-29. Última revisión: 2026-12-29. Archivo generado; no editar.
+Reglas congeladas el 2026-12-29. Última revisión: 2026-12-30. Archivo generado; no editar.
 
 | Mercado | Datos hasta | Bloques | Estrategia | Índice | Ventaja acumulada |
 |---|---|---|---|---|---|
