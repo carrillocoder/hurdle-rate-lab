@@ -1,8 +1,14 @@
 # Berraco
 
-Motor de asignación de capital que dimensiona la apuesta según cuánta evidencia
-hay de una ventaja. Meta del proyecto: ganarle al S&P 500, con una prueba que
-también pueda salir mal.
+[![Pruebas](https://github.com/carrillocoder/berraco/actions/workflows/pruebas.yml/badge.svg)](https://github.com/carrillocoder/berraco/actions/workflows/pruebas.yml)
+
+Laboratorio en Python para poner a prueba estrategias de inversión contra el mercado,
+con datos reales desde 1926, reglas escritas antes de cada examen y costos incluidos.
+
+| Examen | Ventaja anual sobre el mercado | IC 95 % | Peor caída (mercado) |
+|---|---|---|---|
+| EE. UU., 1990-2026 | +1,14 puntos | [−0,54; +2,84] | 46 % (59 %) |
+| Japón, 1990-2026 | +1,00 punto | [−0,76; +2,74] | 54 % (60 %) |
 
 **Estado: ventaja positiva pero no demostrada.** Con datos reales de 1990 a octubre
 de 2026, el campeón creció 1,14 puntos al año más que el mercado de EE. UU., con
@@ -11,7 +17,7 @@ según el protocolo, **no es victoria**.
 
 - [Marco teórico](docs/MARCO_TEORICO.md): métodos, evidencia a favor y en contra.
 - [Protocolo](PROTOCOLO.md): reglas del examen, escritas antes de ver los datos.
-
+- [¿Se puede copiar a Jim Simons?](docs/SIMONS.md): correlaciones y corto plazo, con costos.
 - [Frente a Graham y Buffett](docs/COMPARACION_BUFFETT_GRAHAM.md): en qué se parece y en qué no.
 - [Protocolo global](docs/PROTOCOLO_GLOBAL.md): próxima prueba, en tres mercados nuevos.
 - [Seguimiento sin plata real](seguimiento/README.md): reglas congeladas el 29 de
@@ -112,6 +118,7 @@ distintas. Las huellas de los archivos usados están en `docs/HASHES.txt`.
 | `berraco/busqueda.py` | Búsqueda de 576 variantes, solo hasta 1989 |
 | `berraco/examen.py` | Examen único desde 1990 |
 | `berraco/indice.py` | Métodos rivales y examen contra el índice |
+| `berraco/corto_plazo.py` | Rebotes y rachas de corto plazo |
 | `berraco/japon.py` | Examen de Japón |
 | `berraco/seguimiento.py` | Seguimiento mensual con reglas congeladas |
 | `berraco/real.py` | Comparación con Kelly fraccional en datos reales |

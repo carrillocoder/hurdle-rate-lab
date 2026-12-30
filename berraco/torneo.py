@@ -8,7 +8,7 @@ import argparse, json, os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-from .motor import Config, DIAS
+from .motor import Config
 from .mundos import MUNDOS, generar
 from .simular import (MES, VENTANA, backtest, pesos_berraco, pesos_iguales,
                       pesos_kelly, preparar)
