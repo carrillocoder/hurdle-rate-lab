@@ -19,3 +19,8 @@ historia, no con más ajustes.
   costos. Si gana en total pero no en los últimos 20 años, se dice en el titular.
 - **Límite:** valor e impulso se descubrieron con parte de estos datos de EE. UU. Las
   otras dos regiones sirven de contraste.
+
+## Código fijado antes de ver resultados
+Solo se habían revisado columnas y fechas. Los meses son de calendario.
+
+`48af5874688a77bdd466a5a0c4171bdef30f15ffc4440e39d7e97769d0897089 *hurdle/mundial.py`
