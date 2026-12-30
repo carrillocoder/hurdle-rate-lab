@@ -1,0 +1,642 @@
+{
+ "congelado": "2026-12-29",
+ "EEUU": [
+  {
+   "variante": [
+    "baja_vol",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.026669362946302264
+  },
+  {
+   "variante": [
+    "baja_vol",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02671314645645273
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "igual",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.017951642289856608
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "inv_vol",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.018371315239447315
+  },
+  {
+   "variante": [
+    "baja_vol",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.026599027253537386
+  },
+  {
+   "variante": [
+    "baja_vol",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.026882167516661323
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "igual",
+    "nada",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.01858708704751623
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "inv_vol",
+    "nada",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.019426432946697755
+  },
+  {
+   "variante": [
+    "baja_vol",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.026120695950882986
+  },
+  {
+   "variante": [
+    "baja_vol",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.027429268764245895
+  },
+  {
+   "variante": [
+    "combo",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.024756294217934783
+  },
+  {
+   "variante": [
+    "combo",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.024117470947610107
+  },
+  {
+   "variante": [
+    "imp9",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022168827417239273
+  },
+  {
+   "variante": [
+    "imp9",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02260162542694415
+  },
+  {
+   "variante": [
+    "baja_vol",
+    3,
+    "igual",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.03602252836040813
+  },
+  {
+   "variante": [
+    "combo",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.024429266410283094
+  },
+  {
+   "variante": [
+    "imp12",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02039312623632191
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022232278637829447
+  },
+  {
+   "variante": [
+    "imp9",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.020470702435305493
+  },
+  {
+   "variante": [
+    "imp12",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.020582627300011126
+  },
+  {
+   "variante": [
+    "baja_vol",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.03611009538070854
+  },
+  {
+   "variante": [
+    "combo",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02469933215733903
+  },
+  {
+   "variante": [
+    "baja_vol",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.035881856974877856
+  },
+  {
+   "variante": [
+    "multi",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02232531285201064
+  },
+  {
+   "variante": [
+    "imp12",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.021798775290063667
+  },
+  {
+   "variante": [
+    "imp6",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022667064130651424
+  },
+  {
+   "variante": [
+    "imp6",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.023112633571879197
+  },
+  {
+   "variante": [
+    "ajustado",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022386982390816774
+  },
+  {
+   "variante": [
+    "imp6",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02224608161033581
+  },
+  {
+   "variante": [
+    "multi",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022805456703483943
+  },
+  {
+   "variante": [
+    "baja_vol",
+    5,
+    "igual",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.03492519436956895
+  },
+  {
+   "variante": [
+    "ajustado",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.0229462938516108
+  },
+  {
+   "variante": [
+    "imp9",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.020673556053671063
+  },
+  {
+   "variante": [
+    "multi",
+    5,
+    "igual",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.017994768659622445
+  },
+  {
+   "variante": [
+    "imp6",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02195813526071937
+  },
+  {
+   "variante": [
+    "combo",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.024404724424380544
+  },
+  {
+   "variante": [
+    "imp9",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02118637155729537
+  },
+  {
+   "variante": [
+    "imp3",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022741466821892924
+  },
+  {
+   "variante": [
+    "ajustado",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.021899448462563476
+  },
+  {
+   "variante": [
+    "multi",
+    5,
+    "igual",
+    "nada",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.018673339787047938
+  },
+  {
+   "variante": [
+    "combo",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.024799713971095608
+  },
+  {
+   "variante": [
+    "imp3",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02238727562286561
+  },
+  {
+   "variante": [
+    "ajustado",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.0220869514732067
+  },
+  {
+   "variante": [
+    "imp3",
+    5,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022896101359768384
+  },
+  {
+   "variante": [
+    "multi",
+    2,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.021024806371111083
+  },
+  {
+   "variante": [
+    "imp9",
+    5,
+    "igual",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.018358483473032955
+  },
+  {
+   "variante": [
+    "imp12",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02114317443790511
+  },
+  {
+   "variante": [
+    "imp12",
+    3,
+    "igual",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02086410875935912
+  },
+  {
+   "variante": [
+    "imp3",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.023334568232350743
+  },
+  {
+   "variante": [
+    "baja_vol",
+    2,
+    "igual",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.036448137501125716
+  },
+  {
+   "variante": [
+    "ajustado",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.022234651055503995
+  },
+  {
+   "variante": [
+    "combo",
+    2,
+    "igual",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.020720576432279144
+  },
+  {
+   "variante": [
+    "multi",
+    2,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.021268473799649922
+  },
+  {
+   "variante": [
+    "imp9",
+    3,
+    "inv_vol",
+    "propio",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.02148832323311607
+  },
+  {
+   "variante": [
+    "multi",
+    5,
+    "inv_vol",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.018855876127474
+  },
+  {
+   "variante": [
+    "combo",
+    5,
+    "inv_vol",
+    "propio",
+    false,
+    1.0
+   ],
+   "coeficiente": 0.03219639090367267
+  },
+  {
+   "variante": [
+    "combo",
+    5,
+    "igual",
+    "nada",
+    false,
+    0.5
+   ],
+   "coeficiente": 0.019640273801563492
+  }
+ ],
+ "JAPON": [
+  [
+   "valor",
+   "BIG HiBM"
+  ],
+  [
+   "impulso",
+   "BIG HiPRIOR"
+  ]
+ ]
+}

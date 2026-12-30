@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+datos/
+resultados/dev*.json
+.claude/

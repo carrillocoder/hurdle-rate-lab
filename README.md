@@ -1,0 +1,120 @@
+# Berraco
+
+Motor de asignación de capital que dimensiona la apuesta según cuánta evidencia
+hay de una ventaja. Meta del proyecto: ganarle al S&P 500, con una prueba que
+también pueda salir mal.
+
+**Estado: ventaja positiva pero no demostrada.** Con datos reales de 1990 a octubre
+de 2026, el campeón creció 1,14 puntos al año más que el mercado de EE. UU., con
+menor caída. El intervalo del 95 % va de −0,54 a +2,84, así que incluye el cero:
+según el protocolo, **no es victoria**.
+
+- [Marco teórico](docs/MARCO_TEORICO.md): métodos, evidencia a favor y en contra.
+- [Protocolo](PROTOCOLO.md): reglas del examen, escritas antes de ver los datos.
+
+- [Seguimiento sin plata real](seguimiento/README.md): reglas congeladas el 29 de
+  diciembre de 2026, revisadas cada mes por GitHub Actions.
+
+## Examen con datos reales (1990 a octubre de 2026)
+
+| | Campeón | Mercado de EE. UU. |
+|---|---|---|
+| Crecimiento anual sobre el efectivo | 9,00 % | 7,85 % |
+| Volatilidad | 18,6 % | 18,0 % |
+| Sharpe | 0,58 | 0,53 |
+| Peor caída | 46 % | 59 % |
+
+- **Qué es el campeón:** el promedio del mejor 10 % de 576 variantes, escogido solo
+  con datos hasta 1989. Mezcla el índice con industrias de baja volatilidad o con
+  impulso, y usa una exposición media de 1,22 (deuda).
+- **Ventaja por década:** +1,07 en los 90, +2,90 en los 2000, +2,22 en los 2010 y
+  **−2,95 desde 2020**.
+- **Costos:** con 0,30 % por rotación, la ventaja baja a 0,56 puntos.
+- **Rival:** es el mercado total de French, no el S&P 500 exacto. Falta confirmarlo.
+- No se incluyen impuestos.
+
+Este examen ya se gastó. Cualquier ajuste posterior con estos mismos datos es
+exploratorio y necesita datos nuevos para contar como prueba.
+
+### El motor Berraco original falló con datos reales
+A igual volatilidad, entre 1930 y 2026 creció 1,82 puntos al año **menos** que Kelly
+fraccional (IC 95 % [−4,11; 0,41]) y 2,75 menos que 1/N. Contra el índice desde
+1990 quedó 4,88 puntos por debajo. El campeón de arriba **no** usa ese motor.
+Las ventajas de la sección siguiente solo aparecieron en simulación.
+
+De los otros métodos, el mejor desde 1990 fue comprar las 3 industrias con mejor
+racha: +1,97 puntos, p ajustado de 0,33. Es descriptivo, no una prueba.
+
+## Examen en Japón (noviembre de 1990 a octubre de 2026)
+
+Mitad acciones grandes baratas y mitad grandes ganadoras: 4,23 % anual frente a
+3,23 % del mercado japonés, en dólares. Ventaja de +1,00 punto, IC 95 %
+[−0,76; +2,74]: **tampoco es victoria**. Peor caída de 54 % frente a 60 %. Con el
+doble de costos, la ventaja baja a 0,26. Reglas en
+[docs/PROTOCOLO_JAPON.md](docs/PROTOCOLO_JAPON.md).
+
+## Resultados simulados
+
+Ventaja de Berraco en puntos de crecimiento anual, a igual caída severa
+(percentil 95), con intervalo del 95 %. Son 400 trayectorias de 20 años por
+mercado, con semillas que no se usaron para diseñar el modelo.
+
+| Mercado | Contra Kelly fraccional | Contra 1/N |
+|---|---|---|
+| Tranquilo | **+0,65** [0,18; 1,03] | −0,97 [−1,38; −0,38] |
+| Días extremos frecuentes | −0,40 [−0,86; 0,16] | −1,21 [−1,72; −0,56] |
+| Volatilidad por rachas | +0,51 [−0,08; 0,82] | +0,16 [−0,50; 0,63] |
+| Bajistas largos | **+0,96** [0,41; 1,33] | **+2,10** [1,50; 2,55] |
+| Cracks repentinos | −0,55 [−1,05; −0,17] | −0,97 [−1,51; −0,62] |
+| Sin ventaja alguna | −0,43 [−0,60; −0,27] | −1,00 [−1,15; −0,85] |
+| Ventaja que se muere | **+0,59** [0,13; 0,96] | **+1,85** [1,33; 2,35] |
+| Muy generoso | **+3,88** [2,85; 5,14] | **+2,61** [0,79; 3,82] |
+
+Contra Kelly fraccional gana en 4, empata en 2 y pierde en 2. Contra 1/N gana en
+3, empata en 1 y pierde en 4. Los mercados los diseñamos nosotros, así que esto
+muestra dónde ayuda el método, no cuánto rendiría en la vida real.
+
+El modelo tuvo una versión previa que perdía en desarrollo. Se cambió una vez el
+supuesto inicial sobre la ventaja común y luego se congeló.
+
+## Uso
+
+```
+pip install -r requirements.txt
+python -m unittest
+python -m berraco.torneo --tray 400 --salida resultados/torneo.json
+python -m berraco.placebo --n 100
+python -m berraco.busqueda --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
+python -m berraco.examen --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
+python -m berraco.indice --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip --sp500 datos/sp500tr.csv
+```
+
+Los datos no vienen en el repositorio. Este comando descarga los cinco ZIP de la
+biblioteca de Kenneth French en `datos/` y actualiza el seguimiento:
+
+```
+python -m berraco.seguimiento --descargar
+```
+
+French revisa su historia, así que una descarga posterior puede dar cifras algo
+distintas. Las huellas de los archivos usados están en `docs/HASHES.txt`.
+
+`--sp500` es opcional: un CSV con columnas `Date` y `Close` del índice con dividendos.
+
+## Estructura
+
+| Archivo | Contenido |
+|---|---|
+| `berraco/motor.py` | Las cuatro capas de decisión |
+| `berraco/simular.py` | Backtest mensual con costos |
+| `berraco/busqueda.py` | Búsqueda de 576 variantes, solo hasta 1989 |
+| `berraco/examen.py` | Examen único desde 1990 |
+| `berraco/indice.py` | Métodos rivales y examen contra el índice |
+| `berraco/japon.py` | Examen de Japón |
+| `berraco/seguimiento.py` | Seguimiento mensual con reglas congeladas |
+| `berraco/real.py` | Comparación con Kelly fraccional en datos reales |
+| `berraco/torneo.py`, `mundos.py` | Torneo en mercados simulados |
+| `berraco/placebo.py` | Mide si la prueba inventa victorias |
+
+Proyecto de investigación. No es asesoría financiera; un buen backtest no
+garantiza resultados futuros.
