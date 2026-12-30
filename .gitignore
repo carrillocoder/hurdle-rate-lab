@@ -3,3 +3,4 @@ __pycache__/
 datos/
 resultados/dev*.json
 .claude/
+linkedin/

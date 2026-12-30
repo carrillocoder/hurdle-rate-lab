@@ -12,6 +12,7 @@ según el protocolo, **no es victoria**.
 - [Marco teórico](docs/MARCO_TEORICO.md): métodos, evidencia a favor y en contra.
 - [Protocolo](PROTOCOLO.md): reglas del examen, escritas antes de ver los datos.
 
+- [Protocolo global](docs/PROTOCOLO_GLOBAL.md): próxima prueba, en tres mercados nuevos.
 - [Seguimiento sin plata real](seguimiento/README.md): reglas congeladas el 29 de
   diciembre de 2026, revisadas cada mes por GitHub Actions.
 
