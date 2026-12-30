@@ -22,7 +22,7 @@ el tipo de evidencia. Solo se puede mirar la ventaja de cada uno sobre su mercad
 - Buffett es un caso escogido después de saber que ganó. En 2025 rindió 10,9 %,
   frente a 17,9 % del S&P 500 [3].
 
-## Fuentes (consultadas en resumen; revisar los originales antes de citarlas)
+## Fuentes (1 y 2 consultadas en resumen; 3 en el original)
 1. Frazzini, Kabiller y Pedersen, *Buffett's Alpha*: https://www.nber.org/papers/w19681
 2. Oppenheimer (1986): https://rpc.cfainstitute.org/research/financial-analysts-journal/1986/ben-grahams-net-current-asset-values-a-performance-update y reseña crítica: https://alphaarchitect.com/2021/01/ben-grahams-net-current-asset-value-net-net-strategy/
-3. Carta anual 2025 de Berkshire, citada por la prensa: https://finance.yahoo.com/markets/stocks/articles/warren-buffett-berkshire-delivered-39-011245841.html
+3. Berkshire Hathaway, carta anual de 2025, tabla de rendimiento (página 20 del PDF), revisada en el original: https://www.berkshirehathaway.com/letters/2025ltr.pdf

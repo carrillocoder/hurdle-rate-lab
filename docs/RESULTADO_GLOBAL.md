@@ -24,3 +24,8 @@ región, en puntos de crecimiento, con costos supuestos y antes de impuestos.
 - El rival es el mercado total de cada región, no el S&P 500 exacto.
 
 Un segundo cálculo, escrito aparte y con meses calendario, dio +1,59 ± 0,93.
+
+## Antecedente
+Combinar acciones baratas y ganadoras no es una idea nuestra. Ver Asness, Moskowitz y
+Pedersen (2013), *Value and Momentum Everywhere*, The Journal of Finance, 68(3),
+929-985: https://pages.stern.nyu.edu/~lpederse/papers/ValMomEverywhere.pdf
