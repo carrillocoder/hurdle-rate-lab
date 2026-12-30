@@ -8,19 +8,22 @@ con datos reales desde 1926, reglas escritas antes de cada examen y costos inclu
 
 | Examen | Ventaja anual sobre el mercado | IC 95 % | Peor caída (mercado) |
 |---|---|---|---|
+| **Global, 1926-2026** | **+1,60 puntos** | **[+0,62; +2,59]** | EE. UU.: 85 % (84 %) |
 | EE. UU., 1990-2026 | +1,14 puntos | [−0,54; +2,84] | 46 % (59 %) |
 | Japón, 1990-2026 | +1,00 punto | [−0,76; +2,74] | 54 % (60 %) |
 
-**Estado: ventaja positiva pero no demostrada.** Con datos reales de 1990 a octubre
-de 2026, el campeón creció 1,14 puntos al año más que el mercado de EE. UU., con
-menor caída. El intervalo del 95 % va de −0,54 a +2,84, así que incluye el cero:
-según el protocolo, **no es victoria**.
+**Estado: la regla de acciones grandes baratas y ganadoras le gana al mercado en el
+backtest global.** Son 100 años de EE. UU. y 36 de Europa y Asia-Pacífico, con reglas y
+código fijados antes. En los últimos 20 años la ventaja baja a +0,31 y **no es
+concluyente** [−1,53; +2,18]. Los exámenes de EE. UU. (otra estrategia) y Japón por
+separado tampoco lo son.
 
+- [Resultado global](docs/RESULTADO_GLOBAL.md): cifras por región, costos y límites.
 - [Marco teórico](docs/MARCO_TEORICO.md): métodos, evidencia a favor y en contra.
 - [Protocolo](PROTOCOLO.md): reglas del examen, escritas antes de ver los datos.
 - [¿Se puede copiar a Jim Simons?](docs/SIMONS.md): correlaciones y corto plazo, con costos.
 - [Frente a Graham y Buffett](docs/COMPARACION_BUFFETT_GRAHAM.md): en qué se parece y en qué no.
-- [Protocolo global](docs/PROTOCOLO_GLOBAL.md): próxima prueba, en tres mercados nuevos.
+- [Protocolo global](docs/PROTOCOLO_GLOBAL.md): reglas de la prueba, escritas antes de los datos.
 - [Seguimiento sin plata real](seguimiento/README.md): reglas congeladas el 29 de
   diciembre de 2026, revisadas cada mes por GitHub Actions.
 
@@ -102,6 +105,7 @@ Los datos no vienen en el repositorio. Este comando descarga los cinco ZIP de la
 biblioteca de Kenneth French en `datos/` y actualiza el seguimiento:
 
 ```
+python -m hurdle.mundial --carpeta datos
 python -m hurdle.seguimiento --descargar
 ```
 
@@ -120,6 +124,7 @@ distintas. Las huellas de los archivos usados están en `docs/HASHES.txt`.
 | `hurdle/examen.py` | Examen único desde 1990 |
 | `hurdle/indice.py` | Métodos rivales y examen contra el índice |
 | `hurdle/corto_plazo.py` | Rebotes y rachas de corto plazo |
+| `hurdle/mundial.py` | Prueba global en tres regiones |
 | `hurdle/japon.py` | Examen de Japón |
 | `hurdle/seguimiento.py` | Seguimiento mensual con reglas congeladas |
 | `hurdle/real.py` | Comparación con Kelly fraccional en datos reales |
