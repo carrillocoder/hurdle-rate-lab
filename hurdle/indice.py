@@ -3,21 +3,21 @@
 El campeón y su apalancamiento se escogen SOLO con datos hasta 1989. De 1990 en
 adelante se juzga una vez. Reglas completas en PROTOCOLO.md.
 
-python -m berraco.indice --industrias datos/A.zip --factores datos/B.zip [--sp500 datos/sp.csv]
+python -m hurdle.indice --industrias datos/A.zip --factores datos/B.zip [--sp500 datos/sp.csv]
 """
 import argparse, csv, json
 import numpy as np
 from .motor import Config, DIAS, freno_piso, proyectar
 from .real import leer_french, medidas
-from .simular import (MES, VENTANA, backtest, pesos_berraco, pesos_kelly, preparar)
+from .simular import (MES, VENTANA, backtest, pesos_hurdle, pesos_kelly, preparar)
 
 CORTE = 19900101
 NOMBRES = {
     "indice": "Índice (comprar y mantener)",
     "80_20": "80 % índice, 20 % efectivo",
-    "nucleo": "80 % índice, 20 % Berraco",
+    "nucleo": "80 % índice, 20 % Hurdle",
     "medio_kelly": "Medio Kelly por industrias",
-    "berraco": "Berraco",
+    "hurdle": "Hurdle",
     "tendencia": "Tendencia de 10 meses",
     "vol": "Índice con volatilidad controlada",
     "impulso": "Impulso: 3 mejores industrias",
@@ -71,7 +71,7 @@ def todos_los_pesos(ind, idx):
         "indice": con(indice=1.0),
         "80_20": con(indice=0.8),
         "medio_kelly": con(pesos_kelly(d, 0.5)[0]),
-        "berraco": con(_con_piso(r, pesos_berraco(r, d))),
+        "hurdle": con(_con_piso(r, pesos_hurdle(r, d))),
         "tendencia": con(indice=sube.astype(float)),
         "vol": con(indice=np.minimum(vol_l / vol_c, 1.5)),
         "impulso": con(top),
@@ -79,13 +79,13 @@ def todos_los_pesos(ind, idx):
         "paridad": con(inv / inv.sum(1, keepdims=True)),
         "uno_n": con(np.full((M, N), 1 / N)),
     }
-    w["nucleo"] = 0.8 * w["indice"] + 0.2 * w["berraco"]
+    w["nucleo"] = 0.8 * w["indice"] + 0.2 * w["hurdle"]
     w["comite"] = np.mean([w[k] for k in COMITE], 0)
     return {k: w[k] for k in NOMBRES}
 
 
 def _con_piso(r, w):
-    """Aplica el piso de caída siguiendo el capital propio de Berraco."""
+    """Aplica el piso de caída siguiendo el capital propio de Hurdle."""
     serie = backtest(r, w, Config().caida_max)["serie"][0][:-1]
     razon = serie / np.maximum.accumulate(serie)
     return w[0] * freno_piso(razon, Config().caida_max)[:, None]

@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from berraco.japon import cartera
+from hurdle.japon import cartera
 
 
 class Japon(unittest.TestCase):

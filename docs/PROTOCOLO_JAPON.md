@@ -25,3 +25,8 @@ Huella del código antes del examen:
 
 ## Resultado (se corrió una vez)
 +1,00 punto al año, IC 95 % [−0,76; +2,74]. **No cumple el criterio de victoria.**
+
+## Nota sobre el nombre
+El proyecto se llamaba Berraco y su código estaba en `berraco/`. Las huellas de arriba
+corresponden al código original, disponible en el commit `6c04d8c`. El cambio de nombre
+no alteró los cálculos.

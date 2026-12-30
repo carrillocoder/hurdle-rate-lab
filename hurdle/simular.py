@@ -50,7 +50,7 @@ def pesos_iguales(d, expo=1.0):
     return np.full(d.mu.shape, expo / d.mu.shape[2])
 
 
-def pesos_berraco(r, d, cfg=Config()):
+def pesos_hurdle(r, d, cfg=Config()):
     """Capas 1 a 3. La 4 (piso) se activa con `backtest(..., caida_max)`."""
     P, M, N = d.mu.shape
     w, det = objetivo(_plano(d.mu), _plano(d.cov), _plano(d.rec), VENTANA / DIAS, cfg)

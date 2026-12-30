@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from berraco.corto_plazo import evaluar, pesos, residuos
+from hurdle.corto_plazo import evaluar, pesos, residuos
 
 
 class CortoPlazo(unittest.TestCase):

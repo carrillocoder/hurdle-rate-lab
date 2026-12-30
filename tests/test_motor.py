@@ -1,9 +1,9 @@
 import unittest
 import numpy as np
 from scipy.optimize import minimize
-from berraco.motor import Config, decidir, kelly, limitar_colas, proyectar, sharpe_creible
-from berraco.mundos import MUNDOS, generar
-from berraco.simular import (MES, VENTANA, backtest, pesos_berraco, pesos_kelly,
+from hurdle.motor import Config, decidir, kelly, limitar_colas, proyectar, sharpe_creible
+from hurdle.mundos import MUNDOS, generar
+from hurdle.simular import (MES, VENTANA, backtest, pesos_hurdle, pesos_kelly,
                              preparar)
 
 
@@ -56,9 +56,9 @@ class Motor(unittest.TestCase):
         r2[:, corte:] = self.g.normal(0, .05, r2[:, corte:].shape)
         def correr(x, quien):
             d = preparar(x)
-            w = pesos_berraco(x, d) if quien == "berraco" else pesos_kelly(d, .5)
-            return backtest(x, w, .5 if quien == "berraco" else None)["serie"]
-        for quien in ("berraco", "kelly"):
+            w = pesos_hurdle(x, d) if quien == "hurdle" else pesos_kelly(d, .5)
+            return backtest(x, w, .5 if quien == "hurdle" else None)["serie"]
+        for quien in ("hurdle", "kelly"):
             a, b = correr(r, quien), correr(r2, quien)
             np.testing.assert_allclose(a[:, :13], b[:, :13])
             self.assertFalse(np.allclose(a[:, 14:], b[:, 14:]))
@@ -67,7 +67,7 @@ class Motor(unittest.TestCase):
         T = (VENTANA // MES + 6) * MES
         r = generar("osos", 4, T, 5)
         d = preparar(r)
-        w = pesos_berraco(r, d)
+        w = pesos_hurdle(r, d)
         for m in range(6):
             i = VENTANA + m * MES
             v = decidir(r[:, i - VENTANA:i], d.rec[:, m], np.ones(4))[0]

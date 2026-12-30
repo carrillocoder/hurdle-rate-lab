@@ -1,7 +1,7 @@
-"""Torneo: Berraco contra toda la curva de Kelly fraccional, a igual riesgo.
+"""Torneo: Hurdle contra toda la curva de Kelly fraccional, a igual riesgo.
 
 Comparar crecimiento a secas es tramposo: basta arriesgar más. Aquí se busca la
-fracción de Kelly con la MISMA caída severa (percentil 95) que Berraco y se
+fracción de Kelly con la MISMA caída severa (percentil 95) que Hurdle y se
 compara el crecimiento mediano en ese punto.
 """
 import argparse, json, os
@@ -10,14 +10,14 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from .motor import Config
 from .mundos import MUNDOS, generar
-from .simular import (MES, VENTANA, backtest, pesos_berraco, pesos_iguales,
+from .simular import (MES, VENTANA, backtest, pesos_hurdle, pesos_iguales,
                       pesos_kelly, preparar)
 
 FRACS = [0.02, 0.05, 0.1, 0.15, 0.25, 0.35, 0.5, 0.75, 1.0]
 EXPOS = [0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
 FAMILIAS = {"k": FRACS, "kv": FRACS, "n": EXPOS}  # Kelly, Kelly con vol EWMA, 1/N
 VARIANTES = {
-    "berraco": Config(),
+    "hurdle": Config(),
     "sin_evidencia": Config(evidencia=False),
     "sin_vol": Config(vol=False),
     "sin_colas": Config(colas=False),
@@ -33,14 +33,14 @@ def lote(args):
     pesos = {f"k{f}": pesos_kelly(d, f) for f in FRACS}
     pesos |= {f"kv{f}": pesos_kelly(d, f, True) for f in FRACS}
     pesos |= {f"n{f}": pesos_iguales(d, f) for f in EXPOS}
-    pesos |= {k: pesos_berraco(r, d, c) for k, c in VARIANTES.items() if c.piso}
-    pesos["sin_piso"] = pesos["berraco"]
+    pesos |= {k: pesos_hurdle(r, d, c) for k, c in VARIANTES.items() if c.piso}
+    pesos["sin_piso"] = pesos["hurdle"]
     out = {}
     for k, w in pesos.items():
         c = VARIANTES.get(k)
         b = backtest(r, w, c.caida_max if c and c.piso else None)
         b.pop("diario")
-        if k not in ("berraco", "k0.5", "k0.25", "k1.0", "n1.0"):
+        if k not in ("hurdle", "k0.5", "k0.25", "k1.0", "n1.0"):
             b.pop("serie")
         out[k] = b
     return mundo, out
@@ -55,7 +55,7 @@ def remuestreo(datos, B=1000):
 
     Todas las estrategias usan los mismos sorteos, así la comparación es pareada.
     """
-    n = len(datos["berraco"]["crec"])
+    n = len(datos["hurdle"]["crec"])
     idx = np.random.default_rng(1).integers(0, n, (B, n))
     f = lambda x, p: np.concatenate([[np.quantile(x, p)], np.quantile(x[idx], p, axis=1)])
     return {k: (f(v["caida"], 0.95), f(v["crec"], 0.5)) for k, v in datos.items()}
@@ -111,13 +111,13 @@ def main():
         juntos = [(m, {k: {q: np.concatenate([p[k][q] for p in ps]) for q in ps[0][k]}
                        for k in ps[0]}) for m, ps in partes.items()]
         res["mundos"] = dict(ex.map(resumir, juntos))
-    print("Ventaja de Berraco en pp/año a igual caída severa, con IC 95 %")
+    print("Ventaja de Hurdle en pp/año a igual caída severa, con IC 95 %")
     print(f"{'mundo':15}{'crec':>7}{'caida95':>9}{'vs Kelly':>26}{'vs Kelly+vol':>26}{'vs 1/N':>26}")
     for m, e in res["mundos"].items():
-        y = e["estrategias"]["berraco"]
+        y = e["estrategias"]["hurdle"]
         fila = f"{m:15}{y['crec']*100:7.2f}{y['caida95']*100:9.1f}"
         for fam in FAMILIAS:
-            x = e["contra"][f"berraco|{fam}"]
+            x = e["contra"][f"hurdle|{fam}"]
             fila += f"{x['ventaja']*100:10.2f} [{x['ic'][0]*100:5.2f}, {x['ic'][1]*100:5.2f}]"
         print(fila)
     with open(a.salida, "w", encoding="utf-8") as f:

@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from berraco.seguimiento import informe, nuevas
+from hurdle.seguimiento import informe, nuevas
 
 
 class Seguimiento(unittest.TestCase):

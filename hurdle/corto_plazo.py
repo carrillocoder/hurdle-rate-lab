@@ -5,7 +5,7 @@ las correlaciones del último año). Con el residuo de los últimos L días se a
 una cartera larga y corta, neutral, de tamaño bruto 1. La variante se escoge con
 datos hasta 1989. Desde 1990 es EXPLORATORIO: esos datos ya se usaron.
 
-python -m berraco.corto_plazo --industrias datos/A.zip --factores datos/B.zip
+python -m hurdle.corto_plazo --industrias datos/A.zip --factores datos/B.zip
 """
 import argparse, itertools, json
 import numpy as np

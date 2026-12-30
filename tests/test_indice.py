@@ -1,8 +1,8 @@
 import unittest
 import numpy as np
-from berraco.indice import diarios, examen, min_varianza, todos_los_pesos
-from berraco.placebo import fechas
-from berraco.simular import MES, VENTANA
+from hurdle.indice import diarios, examen, min_varianza, todos_los_pesos
+from hurdle.placebo import fechas
+from hurdle.simular import MES, VENTANA
 
 
 class Indice(unittest.TestCase):

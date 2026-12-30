@@ -1,9 +1,9 @@
 import unittest
 import numpy as np
-from berraco.busqueda import pesos_rejilla
-from berraco.examen import preparar_campeon
-from berraco.placebo import fechas
-from berraco.simular import MES, VENTANA
+from hurdle.busqueda import pesos_rejilla
+from hurdle.examen import preparar_campeon
+from hurdle.placebo import fechas
+from hurdle.simular import MES, VENTANA
 
 
 class Busqueda(unittest.TestCase):

@@ -1,9 +1,10 @@
-# Berraco
+# Hurdle Rate Lab
 
-[![Pruebas](https://github.com/carrillocoder/berraco/actions/workflows/pruebas.yml/badge.svg)](https://github.com/carrillocoder/berraco/actions/workflows/pruebas.yml)
+[![Pruebas](https://github.com/carrillocoder/hurdle-rate-lab/actions/workflows/pruebas.yml/badge.svg)](https://github.com/carrillocoder/hurdle-rate-lab/actions/workflows/pruebas.yml)
 
 Laboratorio en Python para poner a prueba estrategias de inversión contra el mercado,
-con datos reales desde 1926, reglas escritas antes de cada examen y costos incluidos.
+con datos reales desde 1926, reglas escritas antes de cada examen y costos incluidos. El
+*hurdle rate* es el retorno mínimo que una inversión debe superar; aquí la vara es el mercado.
 
 | Examen | Ventaja anual sobre el mercado | IC 95 % | Peor caída (mercado) |
 |---|---|---|---|
@@ -44,7 +45,7 @@ según el protocolo, **no es victoria**.
 Este examen ya se gastó. Cualquier ajuste posterior con estos mismos datos es
 exploratorio y necesita datos nuevos para contar como prueba.
 
-### El motor Berraco original falló con datos reales
+### Nuestro primer motor falló con datos reales
 A igual volatilidad, entre 1930 y 2026 creció 1,82 puntos al año **menos** que Kelly
 fraccional (IC 95 % [−4,11; 0,41]) y 2,75 menos que 1/N. Contra el índice desde
 1990 quedó 4,88 puntos por debajo. El campeón de arriba **no** usa ese motor.
@@ -63,7 +64,7 @@ doble de costos, la ventaja baja a 0,26. Reglas en
 
 ## Resultados simulados
 
-Ventaja de Berraco en puntos de crecimiento anual, a igual caída severa
+Ventaja del primer motor en puntos de crecimiento anual, a igual caída severa
 (percentil 95), con intervalo del 95 %. Son 400 trayectorias de 20 años por
 mercado, con semillas que no se usaron para diseñar el modelo.
 
@@ -90,18 +91,18 @@ supuesto inicial sobre la ventaja común y luego se congeló.
 ```
 pip install -r requirements.txt
 python -m unittest
-python -m berraco.torneo --tray 400 --salida resultados/torneo.json
-python -m berraco.placebo --n 100
-python -m berraco.busqueda --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
-python -m berraco.examen --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
-python -m berraco.indice --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip --sp500 datos/sp500tr.csv
+python -m hurdle.torneo --tray 400 --salida resultados/torneo.json
+python -m hurdle.placebo --n 100
+python -m hurdle.busqueda --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
+python -m hurdle.examen --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip
+python -m hurdle.indice --industrias datos/10_Industry_Portfolios_daily_CSV.zip --factores datos/F-F_Research_Data_Factors_daily_CSV.zip --sp500 datos/sp500tr.csv
 ```
 
 Los datos no vienen en el repositorio. Este comando descarga los cinco ZIP de la
 biblioteca de Kenneth French en `datos/` y actualiza el seguimiento:
 
 ```
-python -m berraco.seguimiento --descargar
+python -m hurdle.seguimiento --descargar
 ```
 
 French revisa su historia, así que una descarga posterior puede dar cifras algo
@@ -113,17 +114,17 @@ distintas. Las huellas de los archivos usados están en `docs/HASHES.txt`.
 
 | Archivo | Contenido |
 |---|---|
-| `berraco/motor.py` | Las cuatro capas de decisión |
-| `berraco/simular.py` | Backtest mensual con costos |
-| `berraco/busqueda.py` | Búsqueda de 576 variantes, solo hasta 1989 |
-| `berraco/examen.py` | Examen único desde 1990 |
-| `berraco/indice.py` | Métodos rivales y examen contra el índice |
-| `berraco/corto_plazo.py` | Rebotes y rachas de corto plazo |
-| `berraco/japon.py` | Examen de Japón |
-| `berraco/seguimiento.py` | Seguimiento mensual con reglas congeladas |
-| `berraco/real.py` | Comparación con Kelly fraccional en datos reales |
-| `berraco/torneo.py`, `mundos.py` | Torneo en mercados simulados |
-| `berraco/placebo.py` | Mide si la prueba inventa victorias |
+| `hurdle/motor.py` | Las cuatro capas de decisión |
+| `hurdle/simular.py` | Backtest mensual con costos |
+| `hurdle/busqueda.py` | Búsqueda de 576 variantes, solo hasta 1989 |
+| `hurdle/examen.py` | Examen único desde 1990 |
+| `hurdle/indice.py` | Métodos rivales y examen contra el índice |
+| `hurdle/corto_plazo.py` | Rebotes y rachas de corto plazo |
+| `hurdle/japon.py` | Examen de Japón |
+| `hurdle/seguimiento.py` | Seguimiento mensual con reglas congeladas |
+| `hurdle/real.py` | Comparación con Kelly fraccional en datos reales |
+| `hurdle/torneo.py`, `mundos.py` | Torneo en mercados simulados |
+| `hurdle/placebo.py` | Mide si la prueba inventa victorias |
 
 Proyecto de investigación. No es asesoría financiera; un buen backtest no
 garantiza resultados futuros.

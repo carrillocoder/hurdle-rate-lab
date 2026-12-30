@@ -3,7 +3,7 @@
 Escrito antes de descargar los datos. Busca una respuesta más firme con más
 historia, no con más ajustes.
 
-- **Regla:** la misma de Japón (`berraco/japon.py`), sin cambios: 50 % acciones
+- **Regla:** la misma de Japón (`hurdle/japon.py`), sin cambios: 50 % acciones
   grandes baratas y 50 % grandes ganadoras, de vuelta a 50/50 cada 21 días, sin
   deuda y con los mismos costos supuestos.
 - **Datos nuevos:** EE. UU. desde los años 20, Europa y Asia-Pacífico sin Japón desde

@@ -1,6 +1,6 @@
-# Berraco frente a Graham y Buffett
+# Hurdle Rate Lab frente a Graham y Buffett
 
-| | Graham | Buffett | Regla de Berraco |
+| | Graham | Buffett | Regla de Hurdle Rate Lab |
 |---|---|---|---|
 | Qué compra | Muy barato frente a sus activos | Negocios baratos, seguros y de calidad | Grandes baratas (50 %) y grandes ganadoras (50 %) |
 | Cómo decide | Reglas y margen de seguridad | Criterio propio, a muy largo plazo | Reglas fijas; ajuste cada 21 días |

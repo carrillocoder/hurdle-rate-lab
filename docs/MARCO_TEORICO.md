@@ -14,8 +14,8 @@ Cada método entra con su argumento y con la evidencia en contra.
 | **Mínima varianza y paridad de riesgo** | Usar solo riesgos, que se estiman mejor que los retornos | Suelen mejorar el rendimiento por unidad de riesgo; para superar al índice en plata suelen requerir apalancamiento |
 | **Comité** | Promediar métodos distintos | Combinar reglas sofisticadas con 1/N da resultados buenos y consistentes [9] |
 
-## Lo propio de Berraco
-Berraco no inventa sus piezas: las combina.
+## El primer motor propio
+No inventa sus piezas: las combina.
 1. **Evidencia:** Bayes jerárquico que separa la ventaja común a todos los
    activos de las diferencias entre ellos, y encoge cada parte por aparte.
 2. **Volatilidad:** mezcla de la reciente (EWMA) y la de cinco años.

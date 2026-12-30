@@ -41,7 +41,7 @@ def main():
     alfa = y.mean() - beta * x.mean()
     res = {"desde": int(ini[pru][0]), "hasta": int(f[VENTANA + len(ini) * MES - 1]),
            "campeon": [REJILLA[q] for q in cual], "exposicion": float(w[0, pru].sum(1).mean()),
-           "berraco": A, "indice": B, "ventaja": float(dif[pru].mean() * DIAS / MES), "ic": ic,
+           "hurdle": A, "indice": B, "ventaja": float(dif[pru].mean() * DIAS / MES), "ic": ic,
            "victoria": ic[0] > 0, "beta": float(beta), "alfa": float(alfa * DIAS),
            "t_alfa": float(alfa / (e.std() / np.sqrt(len(e)))), "decadas": {}, "costos": {}}
     anio = ini // 10000
@@ -55,7 +55,7 @@ def main():
         simular.COSTO = c
         res["costos"][c] = float((lg(correr(ind, idx, w)[0]) - lg(di))[pru].mean() * DIAS / MES)
     simular.COSTO = original
-    res["serie"] = {"mes": ini[pru].tolist(), "berraco": np.exp(np.cumsum(lg(dia)[pru])).round(4).tolist(),
+    res["serie"] = {"mes": ini[pru].tolist(), "hurdle": np.exp(np.cumsum(lg(dia)[pru])).round(4).tolist(),
                     "indice": np.exp(np.cumsum(lg(di)[pru])).round(4).tolist()}
     json.dump(res, open(a.salida, "w", encoding="utf-8"), indent=1, default=int)
     print(f"EXAMEN {res['desde']} a {res['hasta']}  exposición media {res['exposicion']:.2f}")

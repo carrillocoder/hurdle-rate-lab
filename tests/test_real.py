@@ -1,6 +1,6 @@
 import os, tempfile, unittest, zipfile
 import numpy as np
-from berraco.real import cargar, comparar, correr
+from hurdle.real import cargar, comparar, correr
 
 
 class Real(unittest.TestCase):
@@ -22,9 +22,9 @@ class Real(unittest.TestCase):
     def test_comparar(self):
         g = np.random.default_rng(0)
         d = correr(g.normal(.0004, .01, (252 * 12, 10)))
-        d["berraco"] = d["k0.25"]                      # idéntico a un rival: ventaja 0
+        d["hurdle"] = d["k0.25"]                      # idéntico a un rival: ventaja 0
         self.assertAlmostEqual(comparar(d, B=20)["k"]["ventaja"], 0, places=12)
-        d["berraco"] = d["k0.25"] + 1e-4               # 2,5 pp/año extra
+        d["hurdle"] = d["k0.25"] + 1e-4               # 2,5 pp/año extra
         self.assertAlmostEqual(comparar(d, B=20)["k"]["ventaja"], .0252, places=3)
 
 

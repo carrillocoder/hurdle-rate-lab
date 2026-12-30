@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      - run: python -m berraco.seguimiento --descargar
+      - run: python -m hurdle.seguimiento --descargar
       - name: Guardar el registro
         run: |
           git config user.name "github-actions[bot]"

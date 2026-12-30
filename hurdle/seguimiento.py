@@ -1,7 +1,7 @@
 """Seguimiento sin plata real de las dos estrategias congeladas.
 
-python -m berraco.seguimiento --descargar     baja datos nuevos y actualiza
-python -m berraco.seguimiento                 usa los archivos de datos/
+python -m hurdle.seguimiento --descargar     baja datos nuevos y actualiza
+python -m hurdle.seguimiento                 usa los archivos de datos/
 
 Solo cuentan bloques de 21 días que EMPIEZAN después de la congelación. El
 registro solo crece: una fila escrita no se recalcula aunque French revise datos.

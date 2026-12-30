@@ -1,12 +1,12 @@
 """Examen con datos reales: 10 industrias de EE. UU. desde 1926 (Kenneth French).
 
 Protocolo en PROTOCOLO.md, escrito antes de abrir los datos.
-Uso: python -m berraco.real --industrias datos/A.zip --factores datos/B.zip
+Uso: python -m hurdle.real --industrias datos/A.zip --factores datos/B.zip
 """
 import argparse, io, json, zipfile
 import numpy as np
 from .motor import Config, DIAS
-from .simular import (MES, VENTANA, backtest, pesos_berraco, pesos_iguales,
+from .simular import (MES, VENTANA, backtest, pesos_hurdle, pesos_iguales,
                       pesos_kelly, preparar)
 from .torneo import FAMILIAS
 
@@ -49,7 +49,7 @@ def correr(r):
     r = r[None, :len(r) // MES * MES]
     d = preparar(r)
     cfg = Config()
-    pesos = {"berraco": (pesos_berraco(r, d, cfg), cfg.caida_max)}
+    pesos = {"hurdle": (pesos_hurdle(r, d, cfg), cfg.caida_max)}
     hacer = {"k": lambda f: pesos_kelly(d, f), "kv": lambda f: pesos_kelly(d, f, True),
              "n": lambda f: pesos_iguales(d, f)}
     for fam, fs in FAMILIAS.items():
@@ -66,7 +66,7 @@ def medidas(x):
 
 
 def comparar(dia, B=2000, bloque=12, semilla=1):
-    """Crecimiento de Berraco menos el de cada familia con igual volatilidad.
+    """Crecimiento de Hurdle menos el de cada familia con igual volatilidad.
 
     IC por bootstrap pareado de bloques circulares de 12 meses.
     """
@@ -103,7 +103,7 @@ def main():
     a = ap.parse_args()
     fechas, cols, r = cargar(a.industrias, a.factores)
     dia = correr(r)
-    n = len(dia["berraco"])
+    n = len(dia["hurdle"])
     f = fechas[VENTANA:VENTANA + n]
     res = {"desde": int(f[0]), "hasta": int(f[-1]), "industrias": cols,
            "medidas": {k: medidas(v) for k, v in dia.items()}, "total": comparar(dia), "tramos": {}}
@@ -113,7 +113,7 @@ def main():
             res["tramos"][f"{f[m][0]}-{f[m][-1]}"] = comparar({k: v[m] for k, v in dia.items()})
     json.dump(res, open(a.salida, "w", encoding="utf-8"), indent=1)
     print(f"Periodo operado: {f[0]} a {f[-1]}")
-    for k in ("berraco", "k0.25", "k0.5", "k1.0", "n1.0"):
+    for k in ("hurdle", "k0.25", "k0.5", "k1.0", "n1.0"):
         q = res["medidas"][k]
         print(f"{k:9} crec {q['crec']*100:6.2f}%  vol {q['vol']*100:5.1f}%  sharpe {q['sharpe']:.2f}  caída {q['caida']*100:.0f}%")
     for t, c in [("TOTAL", res["total"]), *res["tramos"].items()]:

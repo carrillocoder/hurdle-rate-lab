@@ -7,7 +7,7 @@ plazo, perdió 19 % en 2020; desde su inicio acumulaba 9,1 % anual, frente a 9,7
 índice [2]. Ni la misma casa le trasladó ese resultado a un fondo de más plazo.
 
 ## Qué probamos
-Una versión sencilla de la idea (`berraco/corto_plazo.py`), no una réplica: con 10
+Una versión sencilla de la idea (`hurdle/corto_plazo.py`), no una réplica: con 10
 industrias de EE. UU. se quitan los factores comunes de sus correlaciones y se opera
 cada día el residuo, comprado en unas y vendido en otras. Son 40 variantes, escogidas
 con datos hasta 1989. Los años desde 1990 ya se habían usado, así que es exploratorio.

@@ -1,7 +1,7 @@
 # Protocolo: ¿le ganamos al S&P 500?
 
 Escrito antes de descargar o abrir los datos. Los métodos quedan congelados como
-están en `berraco/motor.py` y `berraco/indice.py`.
+están en `hurdle/motor.py` y `hurdle/indice.py`.
 
 ## Datos
 - 10 industrias de EE. UU., mercado total y tasa libre de riesgo, diarios desde
@@ -27,7 +27,7 @@ Los demás métodos se muestran con p ajustado por comparaciones múltiples, y s
 descriptivos. Escoger después "el que ganó" no vale.
 
 ## Pregunta secundaria
-Berraco contra Kelly fraccional a igual volatilidad (`berraco/real.py`), con el
+El primer motor contra Kelly fraccional a igual volatilidad (`hurdle/real.py`), con el
 mismo criterio del intervalo sobre cero.
 
 ## Compromiso
@@ -39,13 +39,13 @@ Varios métodos se publicaron después de 1990 y sus autores vieron parte de est
 datos. El examen es limpio para nuestra selección, no para la historia de las ideas.
 
 ## Control de la prueba
-Con 100 historias simuladas de cada tipo (`python -m berraco.placebo --n 100`):
+Con 100 historias simuladas de cada tipo (`python -m hurdle.placebo --n 100`):
 - **Sin ventaja posible:** declara victoria en 3 de 100, cerca del 2,5 % esperado.
 - **Con una ventaja fuerte plantada:** la detecta en 100 de 100. Es una ventaja de
   5,2 puntos anuales en promedio; una más pequeña puede pasar inadvertida.
 
 ## Enmienda 1: búsqueda amplia (escrita antes de descargar los datos)
-- Se buscan cientos de variantes en `berraco/busqueda.py`, **solo con datos hasta
+- Se buscan cientos de variantes en `hurdle/busqueda.py`, **solo con datos hasta
   1989**; el programa de búsqueda descarta el resto al cargar.
 - Las señales se calculan con un día de rezago, para no operar al mismo cierre
   que se usa para decidir.
@@ -67,3 +67,8 @@ bdb2037c12e8e1f9416866d93e2b7248b1f9b41da966e433d7d6788f3a9235c9 *berraco/simula
 ## Resultado del examen (se corrió una vez)
 Ventaja de +1,14 puntos al año, IC 95 % [−0,54; +2,84]. **No cumple el criterio de
 victoria.** Detalle en `resultados/examen.json`.
+
+## Nota sobre el nombre
+El proyecto se llamaba Berraco y su código estaba en `berraco/`. Las huellas de arriba
+corresponden al código original, disponible en el commit `6c04d8c`. El cambio de nombre
+no alteró los cálculos.
